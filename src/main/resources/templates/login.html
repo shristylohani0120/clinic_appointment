@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Clinic Login</title>
+  <style>
+    body {
+      background: #f7f7f7;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .register-btn {
+      background: #2196F3;
+    }
+    .register-btn:hover {
+      background: #1976D2;
+    }
+    .error { color: red; text-align: center; margin-top: 10px; }
+    .msg { color: green; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+<div class="login-box">
+  <h2>Clinic Login</h2>
+  <form th:action="@{/login}" method="post">
+    <input type="text" name="username" placeholder="Username" required />
+    <input type="password" name="password" placeholder="Password" required />
+    <button type="submit">Login</button>
+
+    <div class="error" th:if="${param.error}" th:text="'Invalid username or password'"></div>
+    <div class="msg" th:if="${param.logout}" th:text="'You have been logged out'"></div>
+    <div class="msg" th:if="${param.registered}" th:text="'Registration successful! Please login.'"></div>
+  </form>
+
+  <!-- Register button -->
+  <form th:action="@{/register}" method="get">
+    <button type="submit" class="register-btn">Register</button>
+  </form>
+</div>
+</body>
+</html>

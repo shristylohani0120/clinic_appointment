@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clinic Appointment System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #90e0ef, #48cae4);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        header a {
+            text-decoration: none;
+            color: white;
+            background-color: #0077b6;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            background-color: #023e8a;
+        }
+
+        /* Hero Section */
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #03045e;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.4;
+        }
+
+        .hero a.cta {
+            background-color: #0077b6;
+            color: white;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .hero a.cta:hover {
+            background-color: #023e8a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #0077b6;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<!-- Header (optional minimal links) -->
+<header>
+    <a href="/login">Login/Register</a>
+</header>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>Clinic Appointment System</h1>
+    <p>Manage appointments easily for doctors, patients, and admins. Fast, secure, and simple to use.</p>
+    <a href="/login" class="cta">Get Started</a>
+</div>
+
+<footer>
+    &copy; 2025 Clinic Appointment System. All Rights Reserved.
+</footer>
+</body>
+</html>

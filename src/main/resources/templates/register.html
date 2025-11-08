@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Clinic Registration</title>
+  <style>
+    body {
+      background: #f7f7f7;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .register-box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 360px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+
+    input:focus, select:focus {
+      border-color: #1e3a8a;
+      outline: none;
+      box-shadow: 0 0 5px rgba(30, 58, 138, 0.2);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #334ea3;
+    }
+
+    .success {
+      color: green;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    a.login-link {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      color: #1e3a8a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a.login-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+<div class="register-box">
+  <h2>Create Account</h2>
+
+  <form th:action="@{/register}" method="post" th:object="${user}">
+    <input type="text" th:field="*{username}" placeholder="Username" required />
+    <input type="email" th:field="*{email}" placeholder="Email" required />
+    <input type="password" th:field="*{password}" placeholder="Password" required />
+
+    <!-- ✅ Only ADMIN or PATIENT allowed -->
+    <select th:field="*{role}" required>
+      <option value="">-- Select Role --</option>
+      <option value="ADMIN">Admin</option>
+      <option value="PATIENT">Patient</option>
+    </select>
+
+    <button type="submit">Register</button>
+
+    <div class="success" th:text="${success}" th:if="${success}"></div>
+    <div class="error" th:text="${error}" th:if="${error}"></div>
+
+    <a class="login-link" href="/login">Already have an account? Login</a>
+  </form>
+</div>
+</body>
+</html>

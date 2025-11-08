@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    /* Base styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { display: flex; min-height: 100vh; background: #f5f7fa; color: #333; }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed; left: 0; top: 0; width: 220px; height: 100%;
+      background: #2c3e50; color: #ecf0f1; display: flex; flex-direction: column; justify-content: space-between; padding: 20px;
+    }
+    .sidebar h2 { margin-bottom: 30px; font-size: 24px; }
+    .nav-links { list-style: none; }
+    .nav-links li { padding: 12px 0; cursor: pointer; transition: background 0.3s; }
+    .nav-links li:hover { background: #34495e; border-radius: 5px; }
+    .logout-btn { background: #e74c3c; border: none; padding: 10px; color: #fff; cursor: pointer; border-radius: 5px; transition: background 0.3s; }
+    .logout-btn:hover { background: #c0392b; }
+
+    /* Main content */
+    .main { margin-left: 240px; padding: 30px; flex: 1; }
+    .header h1 { font-size: 28px; margin-bottom: 20px; }
+
+    /* Stats Cards */
+    .stats { display: flex; gap: 20px; margin-bottom: 40px; }
+    .card { flex: 1; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); text-align: center; transition: transform 0.2s; }
+    .card:hover { transform: translateY(-5px); }
+    .card h3 { margin-bottom: 10px; font-size: 18px; }
+    .card p { font-size: 24px; font-weight: bold; color: #2980b9; }
+
+    /* Table and buttons */
+    section { margin-bottom: 50px; }
+    section h2 { margin-bottom: 15px; font-size: 22px; color: #34495e; }
+    .actions { margin-bottom: 10px; }
+    .btn { background: #2980b9; color: #fff; border: none; padding: 8px 14px; border-radius: 5px; cursor: pointer; margin-right: 10px; transition: background 0.3s; }
+    .btn:hover { background: #1c5980; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+    th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ecf0f1; }
+    th { background: #2980b9; color: #fff; }
+    tr:hover { background: #f1f1f1; }
+    .no-data { text-align: center; font-style: italic; color: #7f8c8d; }
+
+    footer { text-align: center; margin-top: 50px; color: #7f8c8d; font-size: 14px; }
+
+    @media (max-width: 768px) { .stats { flex-direction: column; } .main { margin-left: 0; padding: 20px; } .sidebar { width: 100%; height: auto; position: relative; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div>
+    <h2>Admin Panel</h2>
+    <ul class="nav-links">
+      <li onclick="scrollToSection('doctors')">Doctors</li>
+      <li onclick="scrollToSection('patients')">Patients</li>
+      <li onclick="scrollToSection('appointments')">Appointments</li>
+    </ul>
+  </div>
+  <button class="logout-btn" th:onclick="'location.href=\'/logout\''">Logout</button>
+</aside>
+
+<!-- Main Content -->
+<main class="main">
+  <div class="header">
+    <h1>Welcome, <span th:text="${user}">Admin</span></h1>
+  </div>
+
+  <!-- Dashboard Stats -->
+  <div class="stats">
+    <div class="card"><h3>Total Doctors</h3><p th:text="${doctors != null ? #lists.size(doctors) : 0}">0</p></div>
+    <div class="card"><h3>Total Patients</h3><p th:text="${patients != null ? #lists.size(patients) : 0}">0</p></div>
+    <div class="card"><h3>Total Appointments</h3><p th:text="${appointments != null ? #lists.size(appointments) : 0}">0</p></div>
+  </div>
+
+  <!-- Doctors Section -->
+  <section id="doctors">
+    <h2>Doctors</h2>
+    <div class="actions">
+      <button class="btn" th:onclick="'location.href=\'/doctors/new\''">+ Add Doctor</button>
+      <button class="btn" th:onclick="'location.href=\'/doctors\''">Manage All</button>
+    </div>
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Specialization</th><th>Email</th></tr></thead>
+      <tbody>
+      <tr th:each="doctor : ${doctors}">
+        <td th:text="${doctor.id}"></td>
+        <td th:text="${doctor.name}"></td>
+        <td th:text="${doctor.specialization}"></td>
+        <td th:text="${doctor.email}"></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(doctors)}"><td colspan="4" class="no-data">No doctors available.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Patients Section -->
+  <section id="patients">
+    <h2>Patients</h2>
+
+    <!-- ✅ Flash Messages -->
+    <div th:if="${param.patientDeleted}" style="background:#d4edda;color:#155724;padding:10px;border-radius:5px;margin-bottom:15px;">
+      ✅ Patient deleted successfully!
+    </div>
+
+    <div class="actions">
+      <button class="btn" th:onclick="'location.href=\'/patients/new\''">+ Add Patient</button>
+      <button class="btn" th:onclick="'location.href=\'/patients\''">Manage All</button>
+    </div>
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead>
+      <tbody>
+      <tr th:each="patient : ${patients}">
+        <td th:text="${patient.id}"></td>
+        <td th:text="${patient.name}"></td>
+        <td th:text="${patient.email}"></td>
+        <td th:text="${patient.phone}"></td>
+        <td>
+          <form th:action="@{/admin/patients/delete}" method="post" style="display:inline;">
+            <input type="hidden" name="patientId" th:value="${patient.id}" />
+            <button type="submit" class="btn" style="background:#e74c3c;padding:4px 8px;">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(patients)}"><td colspan="5" class="no-data">No patients found.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Appointments Section -->
+  <section id="appointments">
+    <h2>Appointments</h2>
+
+    <!-- ✅ Flash Messages -->
+    <div th:if="${param.statusUpdated}" style="background:#d4edda;color:#155724;padding:10px;border-radius:5px;margin-bottom:15px;">
+      ✅ Appointment status updated successfully!
+    </div>
+    <div th:if="${param.deleted}" style="background:#f8d7da;color:#721c24;padding:10px;border-radius:5px;margin-bottom:15px;">
+      🗑️ Appointment deleted successfully!
+    </div>
+
+    <div class="actions">
+      <button class="btn" th:onclick="'location.href=\'/appointments/new\''">+ Add Appointment</button>
+      <button class="btn" th:onclick="'location.href=\'/appointments\''">Manage All</button>
+    </div>
+    <table>
+      <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+      <tr th:each="appointment : ${appointments}">
+        <td th:text="${appointment.id}"></td>
+        <td th:text="${appointment.patient?.name ?: 'N/A'}"></td>
+        <td th:text="${appointment.doctor?.name ?: 'Unassigned'}"></td>
+        <td th:text="${appointment.appointmentDate != null ? #temporals.format(appointment.appointmentDate, 'dd-MM-yyyy HH:mm') : 'N/A'}"></td>
+        <td th:text="${appointment.reason ?: 'N/A'}"></td>
+        <td>
+          <form th:action="@{/admin/appointments/update-status}" method="post" style="display:inline;">
+            <input type="hidden" name="appointmentId" th:value="${appointment.id}">
+            <select name="status">
+              <option th:value="'Pending'" th:selected="${appointment.status == 'Pending'}">Pending</option>
+              <option th:value="'Scheduled'" th:selected="${appointment.status == 'Scheduled'}">Scheduled</option>
+              <option th:value="'Completed'" th:selected="${appointment.status == 'Completed'}">Completed</option>
+              <option th:value="'Cancelled'" th:selected="${appointment.status == 'Cancelled'}">Cancelled</option>
+            </select>
+            <button type="submit" class="btn" style="padding:4px 8px;margin-left:5px;">Update</button>
+          </form>
+        </td>
+        <td>
+          <form th:action="@{/admin/appointments/delete}" method="post" style="display:inline;">
+            <input type="hidden" name="appointmentId" th:value="${appointment.id}">
+            <button type="submit" class="btn" style="background:#e74c3c;padding:4px 8px;">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(appointments)}"><td colspan="7" class="no-data">No appointments found.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    © 2025 Clinic Management System | Admin Panel
+  </footer>
+</main>
+
+<script>
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

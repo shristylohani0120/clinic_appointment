@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>My Appointments</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; background: #f9f9f9; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    th { background-color: #007bff; color: white; }
+    a { text-decoration: none; color: #007bff; }
+    a.button {
+        background-color: #007bff; color: white; padding: 8px 12px; border-radius: 4px;
+        display: inline-block; margin-bottom: 15px;
+    }
+    a.button:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body>
+<h2>My Appointments</h2>
+
+<!-- Book new appointment button -->
+<a th:href="@{/appointments/new(patientId=${patient.id})}" class="button">Book New Appointment</a>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Doctor</th>
+    <th>Reason</th>
+    <th>Status</th>
+    <th>Date & Time</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="appointment : ${appointments}">
+    <td th:text="${appointment.id}"></td>
+    <td th:text="${appointment.doctor.name}"></td>
+    <td th:text="${appointment.reason}"></td>
+    <td th:text="${appointment.status}"></td>
+    <td th:text="${#temporals.format(appointment.appointmentDate, 'dd-MM-yyyy HH:mm')}"></td>
+  </tr>
+  <tr th:if="${appointments.size() == 0}">
+    <td colspan="5">No appointments booked yet.</td>
+  </tr>
+  </tbody>
+</table>
+
+<a th:href="@{/patients/dashboard}">← Back to Dashboard</a>
+</body>
+</html>

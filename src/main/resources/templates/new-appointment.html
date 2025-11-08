@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book New Appointment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #e0f7fa, #b2ebf2);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #00796b;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 15px;
+            padding: 35px 30px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        form { display: flex; flex-direction: column; }
+
+        label {
+            font-weight: bold;
+            margin: 12px 0 6px;
+            color: #00796b;
+        }
+
+        select, input[type="datetime-local"], input[type="text"] {
+            padding: 12px 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        select:focus, input:focus {
+            border-color: #00796b;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0,121,107,0.3);
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 14px;
+            font-size: 16px;
+            background-color: #00796b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #004d40;
+            transform: scale(1.03);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #00796b;
+            color: white;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 25px 20px; }
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            const doctor = document.querySelector('[name="doctorName"]').value;
+            const date = document.querySelector('[name="appointmentDate"]').value;
+            if (!doctor) {
+                alert("⚠️ Please select a doctor.");
+                return false;
+            }
+            if (!date) {
+                alert("⚠️ Please select a date and time.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    Book a New Appointment
+</header>
+
+<div class="container">
+    <div th:if="${param.error}" class="error-message">
+        ⚠️ Invalid data. Please select a valid doctor and date.
+    </div>
+
+    <form th:action="@{/appointments}" th:object="${appointment}" method="post" onsubmit="return validateForm()">
+
+        <!-- ✅ Patient name added -->
+        <label for="patientName">Patient Name:</label>
+        <input type="text" id="patientName" name="patientName"
+               th:value="${patient?.name}" readonly />
+
+        <label for="doctor">Select Doctor:</label>
+        <select name="doctorName" id="doctor" required>
+            <option value="">-- Select Doctor --</option>
+            <option th:each="d : ${doctors}" th:value="${d.name}" th:text="${d.name}"></option>
+        </select>
+
+        <label for="appointmentDate">Date & Time:</label>
+        <input type="datetime-local" th:field="*{appointmentDate}" id="appointmentDate" required>
+
+        <label for="reason">Reason:</label>
+        <input type="text" th:field="*{reason}" id="reason" placeholder="Reason for appointment" required>
+
+        <button type="submit" class="btn">Book Appointment</button>
+    </form>
+</div>
+
+<footer>
+    © 2025 Clinic Management System | Designed for Patients
+</footer>
+
+</body>
+</html>
