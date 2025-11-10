@@ -24,6 +24,20 @@
     .main { margin-left: 240px; padding: 30px; flex: 1; }
     .header h1 { font-size: 28px; margin-bottom: 20px; }
 
+    /* ✅ Admin Dashboard Header Bar */
+    .admin-header {
+      background: #2980b9;
+      color: white;
+      padding: 15px 30px;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
     /* Stats Cards */
     .stats { display: flex; gap: 20px; margin-bottom: 40px; }
     .card { flex: 1; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); text-align: center; transition: transform 0.2s; }
@@ -45,7 +59,10 @@
 
     footer { text-align: center; margin-top: 50px; color: #7f8c8d; font-size: 14px; }
 
-    @media (max-width: 768px) { .stats { flex-direction: column; } .main { margin-left: 0; padding: 20px; } .sidebar { width: 100%; height: auto; position: relative; }
+    @media (max-width: 768px) {
+      .stats { flex-direction: column; }
+      .main { margin-left: 0; padding: 20px; }
+      .sidebar { width: 100%; height: auto; position: relative; }
     }
   </style>
 </head>
@@ -66,6 +83,10 @@
 
 <!-- Main Content -->
 <main class="main">
+
+  <!-- ✅ Added Admin Dashboard Header -->
+  <div class="admin-header">👑 Admin Dashboard</div>
+
   <div class="header">
     <h1>Welcome, <span th:text="${user}">Admin</span></h1>
   </div>
@@ -102,7 +123,6 @@
   <section id="patients">
     <h2>Patients</h2>
 
-    <!-- ✅ Flash Messages -->
     <div th:if="${param.patientDeleted}" style="background:#d4edda;color:#155724;padding:10px;border-radius:5px;margin-bottom:15px;">
       ✅ Patient deleted successfully!
     </div>
@@ -135,7 +155,6 @@
   <section id="appointments">
     <h2>Appointments</h2>
 
-    <!-- ✅ Flash Messages -->
     <div th:if="${param.statusUpdated}" style="background:#d4edda;color:#155724;padding:10px;border-radius:5px;margin-bottom:15px;">
       ✅ Appointment status updated successfully!
     </div>

@@ -4,54 +4,116 @@
   <meta charset="UTF-8">
   <title>Clinic Login</title>
   <style>
+    /* ===== Base Styles ===== */
     body {
-      background: #f7f7f7;
-      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #c9d6ff 0%, #e2e2e2 100%);
+      font-family: 'Poppins', sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
+      margin: 0;
+      color: #333;
+      background-attachment: fixed;
     }
+
+    /* ===== Login Box ===== */
     .login-box {
       background: white;
-      padding: 25px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      width: 320px;
+      padding: 45px 35px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      width: 340px;
       text-align: center;
+      border-top: 4px solid #5b86e5;
+      transition: all 0.3s ease;
     }
+
+    .login-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.15);
+    }
+
+    /* ===== Heading ===== */
     h2 {
-      color: #333;
-      margin-bottom: 15px;
+      color: #2a4d9c;
+      margin-bottom: 25px;
+      font-weight: 600;
+      font-size: 24px;
+      letter-spacing: 0.5px;
     }
+
+    /* ===== Inputs ===== */
     input {
       width: 100%;
-      padding: 10px;
+      padding: 12px;
       margin: 10px 0;
-      border: 1px solid #ccc;
-      border-radius: 6px;
+      border: 1px solid #d0d7e2;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #f8faff;
+      transition: all 0.3s ease;
     }
+
+    input:focus {
+      border-color: #5b86e5;
+      box-shadow: 0 0 8px rgba(91,134,229,0.25);
+      outline: none;
+      background: white;
+    }
+
+    /* ===== Buttons ===== */
     button {
       width: 100%;
-      padding: 10px;
-      background: #4CAF50;
-      color: white;
+      padding: 12px;
+      background: linear-gradient(135deg, #5b86e5, #36d1dc);
+      color: #fff;
       border: none;
-      border-radius: 6px;
+      border-radius: 10px;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 14px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease;
     }
+
     button:hover {
-      background: #45a049;
+      background: linear-gradient(135deg, #4a74cc, #2bb6c3);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
     }
+
     .register-btn {
-      background: #2196F3;
+      background: linear-gradient(135deg, #667eea, #5b86e5);
     }
+
     .register-btn:hover {
-      background: #1976D2;
+      background: linear-gradient(135deg, #5b72d8, #4a74cc);
     }
-    .error { color: red; text-align: center; margin-top: 10px; }
-    .msg { color: green; text-align: center; margin-top: 10px; }
+
+    /* ===== Messages ===== */
+    .error {
+      color: #b71c1c;
+      background: #fdecea;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    .msg {
+      color: #2e7d32;
+      background: #e8f5e9;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    form {
+      margin: 0;
+    }
   </style>
 </head>
 <body>
@@ -67,7 +129,6 @@
     <div class="msg" th:if="${param.registered}" th:text="'Registration successful! Please login.'"></div>
   </form>
 
-  <!-- Register button -->
   <form th:action="@{/register}" method="get">
     <button type="submit" class="register-btn">Register</button>
   </form>
